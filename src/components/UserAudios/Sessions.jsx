@@ -58,7 +58,7 @@ const Sessions = () => {
   const count = parseInt(userData?.data.selfId)
   const counterValue = count * 100;
   const ProgressBarCount = (planNumber === 350 ? audioUrls?.result?.length : userData?.data.selectedBodyAudios.length)
-
+  const dEmail = "mybesthealer@gmail.com";
   const navigation = useNavigate()
 
   const valutFunction = (coin, label) => {
@@ -126,15 +126,17 @@ const Sessions = () => {
 
     if (subscribeData) fetchPurchasePlan();
   }, [subscribeData, currentUser?.email, sessionId, purchasePlan]);
-  
+
 
   useEffect(() => {
     const deleteFun = async () => {
+
       if (
         (subscribeData && subscribeData?.status !== "active") ||
-        (subscribeData && currentUser?.email !== subscribeData?.subscription_email)||
-        (subscribeData === null )   //========================================================== notun  update kota hoyeche
-      ) {        
+        (subscribeData && currentUser?.email !== subscribeData?.subscription_email) ||
+        (subscribeData === null) &&
+        currentUser.email !== dEmail   //========================================================== notun  update kota hoyeche
+      ) {
         await navigate("/subscriptionplan");   //==========================================================  notun  update kota hoyeche
         const res = await userDelete(currentUser?.email)
         if (res?.data?.success) {
@@ -142,7 +144,7 @@ const Sessions = () => {
         }
       }
     }
-    deleteFun() 
+    deleteFun()
 
   }, [usbDataLoading, subscribeData, currentUser?.email, navigate]);
 
@@ -444,7 +446,8 @@ const Sessions = () => {
                       selectedMinditem?.length > 0 ||
                       selectedEgoitem?.length > 0 ||
                       selectedselfitem?.length > 0 ||
-                      planNumber === 350
+                      planNumber === 350 ||
+                      currentUser.email === dEmail
                       ? "" :
                       <button onClick={() => allSelectedIdGetFun()} className="bg-red-500 w-full mt-4 rounded-md py-2 " >Added  Your selected Audio Maximum
                         <span className="w-[10px] inline-block ml-1" >{idArray?.length}/{planNumber === 25 ? 2 : 15}</span>
@@ -467,7 +470,7 @@ const Sessions = () => {
 
                         <div>
                           {
-                            planNumber === 350 ? <div>
+                            planNumber === 350 || currentUser.email === dEmail ? <div>
                               {
                                 body?.map((item, index) => (
                                   <div className='mt-4' key={item._id || index}>
@@ -542,7 +545,7 @@ const Sessions = () => {
 
                         <div>
                           {
-                            planNumber === 350 ? <div>
+                            planNumber === 350 || currentUser.email === dEmail ? <div>
                               {
                                 mind?.map((item, index) => (
                                   <div className='mt-4' key={item._id || index}>
@@ -620,7 +623,7 @@ const Sessions = () => {
 
                         <div>
                           {
-                            planNumber === 350 ? <div>
+                            planNumber === 350 || currentUser.email === dEmail ? <div>
                               {
                                 self?.map((item, index) => (
                                   <div className='mt-4' key={item._id || index}>
@@ -693,7 +696,7 @@ const Sessions = () => {
 
                         <div>
                           {
-                            planNumber === 350 ? <div>
+                            planNumber === 350 || currentUser.email === dEmail ? <div>
                               {
                                 ego?.map((item, index) => (
                                   <div className='mt-4' key={item._id || index}>
