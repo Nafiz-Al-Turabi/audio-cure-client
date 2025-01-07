@@ -35,6 +35,7 @@ const authApi = baseApi.injectEndpoints({
       providesTags: ["audio", "user"], 
     }),
 
+
     registerUser: builder.mutation({
       query: (user) => {
         return {        
@@ -44,6 +45,7 @@ const authApi = baseApi.injectEndpoints({
         }
       },
     }),
+
 
     resetPassword: builder.mutation({
       query: (user) => {

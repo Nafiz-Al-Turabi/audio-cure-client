@@ -117,21 +117,6 @@ const SubscriptionPlan = () => {
             }
           </div>
         </div>
-        <div className="text-center space-y-6 mt-10 xl:mt-20 p-4 xl:p-0">
-          <h1 className="text-3xl font-bold text-white">
-            READY TO GET STARTED?
-
-          </h1>
-          <p className="text-lg md:text-2xl font-bold ">It’s easy to take the first step towards transformation! Simply follow these 4 simple steps:</p>
-          <ul className="list-decimal md:w-[350px] lg:w-[500px] mx-auto text-left text-sm  lg:text-xl font-bold space-y-3 pl-8 md:px-0">
-            <li><span>Choose a Payment Plan</span> that works best for you</li>
-            <li><span>Select Your Topic or Issue</span>hat you’d like to focus on</li>
-            <li><span>Set Your Goals</span> and start your journey</li>
-            <li><span>Track Your Success</span> and earn rewards along the way!</li>
-          </ul>
-          <p className="text-lg md:text-xl font-bold">We’re here to support you every step of the way. Let’s make progress together!</p>
-        </div>
-        <Ads scrollToPaymentPlan={() => paymentPlanRef.current.scrollIntoView({ behavior: 'smooth' })} />
         <div className="px-4 2xl:px-0 relative mt-10 md:mt-20">
 
           <div className="xl:max-w-[1187px] 2xl:max-w-[1440px] mx-auto backdrop-blur-sm  p-4 rounded-lg border border-white/20 mb-14">
@@ -171,6 +156,21 @@ const SubscriptionPlan = () => {
             </div>
           </div>
         </div>
+        <div className="text-center space-y-6 mt-10 xl:mt-20 p-4 xl:p-0">
+          <h1 className="text-3xl font-bold text-white">
+            READY TO GET STARTED?
+
+          </h1>
+          <p className="text-lg md:text-2xl font-bold ">It’s easy to take the first step towards transformation! Simply follow these 4 simple steps:</p>
+          <ul className="list-decimal md:w-[350px] lg:w-[500px] mx-auto text-left text-sm  lg:text-xl font-bold space-y-3 pl-8 md:px-0">
+            <li><span>Choose a Payment Plan</span> that works best for you</li>
+            <li><span>Select Your Topic or Issue</span> that you’d like to focus on</li>
+            <li><span>Set Your Goals</span> and start your journey</li>
+            <li><span>Track Your Success</span> and earn rewards along the way!</li>
+          </ul>
+          <p className="text-lg md:text-xl font-bold">We’re here to support you every step of the way. Let’s make progress together!</p>
+        </div>
+        <Ads scrollToPaymentPlan={() => paymentPlanRef.current.scrollIntoView({ behavior: 'smooth' })} />
         <PlanDescription />
 
 

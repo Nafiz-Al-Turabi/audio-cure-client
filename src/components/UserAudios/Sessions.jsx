@@ -59,6 +59,7 @@ const Sessions = () => {
   const counterValue = count * 100;
   const ProgressBarCount = (planNumber === 350 ? audioUrls?.result?.length : userData?.data.selectedBodyAudios.length)
   const dEmail = "mybesthealer@gmail.com";
+  const dEmail2 = "myhypno@yahoo.com";
   const navigation = useNavigate()
 
   const valutFunction = (coin, label) => {
@@ -135,7 +136,12 @@ const Sessions = () => {
         (subscribeData && subscribeData?.status !== "active") ||
         (subscribeData && currentUser?.email !== subscribeData?.subscription_email) ||
         (subscribeData === null) &&
-        currentUser.email !== dEmail   //========================================================== notun  update kota hoyeche
+        (
+          currentUser.email !== dEmail &&
+          currentUser.email !== dEmail2
+        )
+
+        //========================================================== notun  update kota hoyeche
       ) {
         await navigate("/subscriptionplan");   //==========================================================  notun  update kota hoyeche
         const res = await userDelete(currentUser?.email)
@@ -406,6 +412,7 @@ const Sessions = () => {
             <div className=" p-5 rounded-lg min-h-[300px] h-[600px] overflow-y-scroll custom-scroll bg-white/20">
 
               <div className="" >
+
                 <h2 className="bg-zinc-900 text-center py-2 rounded-lg text-xl capitalize">{userData?.data?.userType}</h2>
 
                 {
@@ -447,7 +454,8 @@ const Sessions = () => {
                       selectedEgoitem?.length > 0 ||
                       selectedselfitem?.length > 0 ||
                       planNumber === 350 ||
-                      currentUser.email === dEmail
+                      currentUser.email === dEmail ||
+                      currentUser.email === dEmail2
                       ? "" :
                       <button onClick={() => allSelectedIdGetFun()} className="bg-red-500 w-full mt-4 rounded-md py-2 " >Added  Your selected Audio Maximum
                         <span className="w-[10px] inline-block ml-1" >{idArray?.length}/{planNumber === 25 ? 2 : 15}</span>
@@ -467,10 +475,9 @@ const Sessions = () => {
                     <div className="grid grid-cols-2 mt-3 gap-10">
                       <div>
                         <h2 className="text-xl font-bold text-center">Body</h2>
-
                         <div>
                           {
-                            planNumber === 350 || currentUser.email === dEmail ? <div>
+                            planNumber === 350 || currentUser.email === dEmail || currentUser.email === dEmail2 ? <div>
                               {
                                 body?.map((item, index) => (
                                   <div className='mt-4' key={item._id || index}>
@@ -499,7 +506,6 @@ const Sessions = () => {
                                   className={`mt-4 rounded ${selectedBodyId.includes(item._id) ? "bg-blue-300" : "bg-white"
                                     }`}
                                 >
-
                                   <button
                                     onClick={() => toggleBodyId(item._id)}
                                     className="w-full text-left text-black p-2 flex items-center"
@@ -507,7 +513,6 @@ const Sessions = () => {
                                     <FaLock className="mr-4" />
                                     {item?.name.length > 20 ? item?.name.substring(0, 20) + "..." : item?.name}
                                   </button>
-
                                 </div>
                               ))}
 
@@ -545,7 +550,7 @@ const Sessions = () => {
 
                         <div>
                           {
-                            planNumber === 350 || currentUser.email === dEmail ? <div>
+                            planNumber === 350 || currentUser.email === dEmail || currentUser.email === dEmail2 ? <div>
                               {
                                 mind?.map((item, index) => (
                                   <div className='mt-4' key={item._id || index}>
@@ -623,7 +628,7 @@ const Sessions = () => {
 
                         <div>
                           {
-                            planNumber === 350 || currentUser.email === dEmail ? <div>
+                            planNumber === 350 || currentUser.email === dEmail || currentUser.email === dEmail2 ? <div>
                               {
                                 self?.map((item, index) => (
                                   <div className='mt-4' key={item._id || index}>
@@ -692,16 +697,17 @@ const Sessions = () => {
                       </div>
 
                       <div>
+
                         <h2 className="text-xl font-bold text-center">Ego</h2>
 
                         <div>
                           {
-                            planNumber === 350 || currentUser.email === dEmail ? <div>
+                            planNumber === 350 || currentUser.email === dEmail || currentUser.email === dEmail2 ? <div>
                               {
                                 ego?.map((item, index) => (
                                   <div className='mt-4' key={item._id || index}>
                                     <button
-                                      className='border border-blue-600 w-full py-2 rounded-lg font-semibold flex justify-between items-center px-[4px] md:px-2  '
+                                      className='border border-blue-600 w-full py-2 rounded-lg font-semibold flex justify-between items-center px-[4px] md:px-2'
                                       onClick={() => setAudioUrl(item.audio)}
                                       onMouseUp={() => setPlayerId(item._id)}
                                     >

@@ -12,19 +12,14 @@ const baseQuery = fetchBaseQuery({
     return headers;
   },
 });
-
 const baseQueryWithRefreshToken = async (args, api, extraOptions) => {
-  let result = await baseQuery(args, api, extraOptions);
-     
-    
+  let result = await baseQuery(args, api, extraOptions);   
   if (result?.error?.status === 403) {
     // toast.error(`${result?.error?.data.message}`);
   }
   if (result?.error?.status === 404) {
     // toast.error(`${result?.error?.data.message}`);
   }
-
-
   if (result?.error?.status === 401) {
     const res = await fetch("https://admin.hypno4u.com/api/v1/auth/refresh-token", {
       method: "POST",

@@ -150,6 +150,7 @@ const Payment = () => {
               </label>
 
               {paymentMethod === "paypal" && (
+
                 <div
                   className={`overflow-hidden transition-all duration-500 ease-in-out ${isPayPalVisible ? "h-[80px]" : "h-0 duration-300"
                     }   mt-4 rounded-md`}
@@ -166,7 +167,11 @@ const Payment = () => {
                     />
                   </PayPalScriptProvider>
                 </div>
+
+
+                
               )}
+
             </div>
 
             <div
