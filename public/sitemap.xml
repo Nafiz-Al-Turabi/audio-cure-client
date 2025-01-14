@@ -40,6 +40,12 @@
   <loc>https://hypno4u.com/daily-audios</loc>
 </url>
 <url>
-  <loc>https://hypno4u.com/login/admin</loc>
+  <loc>https://hypno4u.com/login</loc>
+</url>
+<url>
+  <loc>https://hypno4u.com/signup</loc>
+</url>
+<url>
+  <loc>https://hypno4u.com/admin</loc>
 </url>
 </urlset>
