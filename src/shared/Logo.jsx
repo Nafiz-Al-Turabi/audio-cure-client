@@ -17,7 +17,7 @@ const Logo = () => {
           </Link>
         </div>
         {
-          currentUser?.email === "mybesthealer@gmail.com" &&
+          currentUser?.email === "mybesthealer@gmail.com"  &&
           <Link className="block  " to="/admin/users" >Dashboard</Link>
         }
       </div>
